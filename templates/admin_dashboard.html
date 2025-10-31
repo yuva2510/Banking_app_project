@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Welcome, Admin!</h2>
+<a href="/add_customer" class="btn">Add Customer</a>
+<a href="/logout" class="btn logout">Logout</a>
+
+<table>
+  <tr><th>Name</th><th>Email</th><th>Balance</th><th>Action</th></tr>
+  {% for c in customers %}
+  <tr>
+    <td>{{ c.name }}</td>
+    <td>{{ c.email }}</td>
+    <td>{{ c.balance }}</td>
+    <td><a href="/edit_customer/{{ c._id }}">Edit</a></td>
+  </tr>
+  {% endfor %}
+</table>
+{% endblock %}

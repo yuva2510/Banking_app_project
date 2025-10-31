@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Banking App</title>
+    <style>
+        body { font-family: Arial; background: #f4f4f4; text-align: center; padding: 40px; }
+        .container { background: white; padding: 20px; border-radius: 10px; width: 400px; margin: auto; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        h2 { color: #333; }
+        input[type="number"] { padding: 8px; width: 150px; margin: 5px; }
+        button { padding: 8px 12px; margin: 5px; border: none; background: #007bff; color: white; border-radius: 5px; cursor: pointer; }
+        button:hover { background: #0056b3; }
+        table { width: 100%; margin-top: 20px; border-collapse: collapse; }
+        th, td { padding: 8px; border-bottom: 1px solid #ddd; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>💰 Banking Dashboard</h2>
+        <h3>Balance: ₹{{ user.balance }}</h3>
+
+        <form action="/deposit" method="POST">
+            <input type="number" name="amount" step="0.01" placeholder="Amount" required>
+            <button type="submit">Deposit</button>
+        </form>
+
+        <form action="/withdraw" method="POST">
+            <input type="number" name="amount" step="0.01" placeholder="Amount" required>
+            <button type="submit">Withdraw</button>
+        </form>
+
+        <h3>Transaction History</h3>
+        <table>
+            <tr><th>Type</th><th>Amount</th><th>Date</th></tr>
+            {% for txn in user.transactions|reverse %}
+                <tr>
+                    <td>{{ txn.type }}</td>
+                    <td>₹{{ txn.amount }}</td>
+                    <td>{{ txn.date }}</td>
+                </tr>
+            {% endfor %}
+        </table>
+    </div>
+</body>
+</html>

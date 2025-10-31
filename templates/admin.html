@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Admin Dashboard</h2>
+
+<h3>Add New Customer</h3>
+<form method="POST" action="/add_customer">
+    <input name="username" placeholder="Username" required>
+    <input name="password" type="password" placeholder="Password" required>
+    <button type="submit">Add</button>
+</form>
+
+<h3>All Customers</h3>
+<table border="1">
+<tr><th>Username</th><th>Balance</th><th>Actions</th></tr>
+{% for u in users %}
+<tr>
+    <td>{{ u.username }}</td>
+    <td>₹{{ u.balance }}</td>
+    <td><a href="/edit/{{ u._id }}">Edit</a></td>
+</tr>
+{% endfor %}
+</table>
+<a href="/logout">Logout</a>
+{% endblock %}
